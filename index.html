@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Jungle Dash - 3D Endless Runner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-item">Score: <span id="score">0</span></div>
+    <div class="hud-item">Coins: <span id="coins">0</span></div>
+    <div class="hud-item">Best: <span id="best">0</span></div>
+  </div>
+
+  <div id="overlay">
+    <div class="panel">
+      <h1 id="title">Jungle Dash</h1>
+      <p id="subtitle">Run through the ancient ruins. Don't crash!</p>
+      <div id="result" class="hidden"></div>
+      <button id="playBtn">Play</button>
+      <div class="controls">
+        <p><b>Left / Right</b> or <b>A / D</b> : change lane</p>
+        <p><b>Up / W / Space</b> : jump</p>
+        <p><b>Down / S</b> : slide</p>
+        <p>On mobile: swipe left, right, up or down</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

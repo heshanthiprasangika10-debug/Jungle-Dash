@@ -1,0 +1,116 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1d12;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+#game canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.hud-item {
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.hud-item span {
+  color: #ffd54a;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 20, 10, 0.65);
+  z-index: 10;
+}
+
+.panel {
+  width: min(92vw, 420px);
+  text-align: center;
+  color: #fff;
+  background: rgba(20, 50, 30, 0.92);
+  border: 2px solid #ffd54a;
+  border-radius: 18px;
+  padding: 28px 22px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.panel h1 {
+  font-size: 40px;
+  color: #ffd54a;
+  margin-bottom: 8px;
+}
+
+.panel p {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+#result {
+  margin: 14px 0 4px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+#playBtn {
+  margin: 18px 0 16px;
+  padding: 12px 40px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1b1b1b;
+  background: #ffd54a;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+#playBtn:hover {
+  background: #ffe27a;
+  transform: scale(1.05);
+}
+
+.controls p {
+  font-size: 13px;
+  margin: 3px 0;
+  opacity: 0.8;
+}
+
+.hidden {
+  display: none !important;
+}
