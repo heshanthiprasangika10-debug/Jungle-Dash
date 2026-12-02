@@ -10,9 +10,25 @@
   <div id="game"></div>
 
   <div id="hud" class="hidden">
-    <div class="hud-item">Score: <span id="score">0</span></div>
-    <div class="hud-item">Coins: <span id="coins">0</span></div>
-    <div class="hud-item">Best: <span id="best">0</span></div>
+    <div class="hud-row">
+      <div class="hud-item">Score: <span id="score">0</span></div>
+      <div class="hud-item">Coins: <span id="coins">0</span></div>
+      <div class="hud-item">Best: <span id="best">0</span></div>
+      <div class="hud-item">Level: <span id="level">1</span></div>
+    </div>
+    <div id="powerups">
+      <div class="chip hidden" id="chip-magnet">Magnet <span>0</span>s</div>
+      <div class="chip hidden" id="chip-shield">Shield <span>0</span>s</div>
+      <div class="chip hidden" id="chip-double">Double <span>0</span>s</div>
+      <div class="chip hidden" id="chip-boost">Boost <span>0</span>s</div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <div id="topButtons">
+    <button id="pauseBtn" class="icon hidden" title="Pause (P)">&#9208;</button>
+    <button id="muteBtn" class="icon" title="Mute (M)">&#128266;</button>
   </div>
 
   <div id="overlay">
@@ -20,12 +36,33 @@
       <h1 id="title">Jungle Dash</h1>
       <p id="subtitle">Run through the ancient ruins. Don't crash!</p>
       <div id="result" class="hidden"></div>
+
+      <div id="scoresBox">
+        <h3>Top 5 scores</h3>
+        <ol id="scores"></ol>
+        <div id="totalCoins"></div>
+      </div>
+
+      <div id="diffBox">
+        <h3>Difficulty (keys 1, 2, 3)</h3>
+        <div class="diff-row">
+          <button class="diff" data-diff="easy">Easy</button>
+          <button class="diff" data-diff="normal">Normal</button>
+          <button class="diff" data-diff="hard">Hard</button>
+        </div>
+      </div>
+
       <button id="playBtn">Play</button>
+
       <div class="controls">
         <p><b>Left / Right</b> or <b>A / D</b> : change lane</p>
-        <p><b>Up / W / Space</b> : jump</p>
-        <p><b>Down / S</b> : slide</p>
+        <p><b>Up / W / Space</b> : jump &nbsp; <b>Down / S</b> : slide</p>
+        <p><b>P</b> : pause &nbsp; <b>M</b> : mute</p>
         <p>On mobile: swipe left, right, up or down</p>
+        <p class="powerup-help">
+          Power-ups: <b>Magnet</b> pulls coins, <b>Shield</b> blocks one hit,
+          <b>Double</b> doubles coin score, <b>Boost</b> smashes everything.
+        </p>
       </div>
     </div>
   </div>

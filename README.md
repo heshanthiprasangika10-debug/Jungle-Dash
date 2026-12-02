@@ -9,11 +9,13 @@ Run through ancient jungle ruins, collect coins, jump over barriers, slide under
 
 - 3D graphics with Three.js (no installation needed)
 - 3 lanes: change lane, jump and slide
-- Three obstacle types (stone blocks, low barriers, high beams)
-- Coins and a score system
-- Speed increases over time
-- High score saved in your browser (localStorage)
-- Sound effects (Web Audio API)
+- Four obstacle types: stone blocks, low barriers, high beams and **rolling boulders** that move sideways
+- **Power-ups**: Magnet (pulls coins), Shield (blocks one hit), Double (double coin score), Boost (speed up and smash obstacles)
+- **Levels** every 500 m, with changing scenery (Jungle, Desert, Sunset, Night)
+- **Difficulty modes**: Easy, Normal, Hard
+- Particle effects, screen shake, player shadow and a field of view that widens with speed
+- Pause (P), mute (M), music and sound effects (Web Audio API)
+- Top 5 scores, best score and coin bank saved in your browser (localStorage)
 - Works on desktop (keyboard) and mobile (swipe)
 
 ## Controls
@@ -24,6 +26,9 @@ Run through ancient jungle ruins, collect coins, jump over barriers, slide under
 | Jump | Up arrow, W, Space | Swipe up or tap |
 | Slide | Down arrow, S | Swipe down |
 | Start / restart | Enter or Space | Tap the button |
+| Pause / resume | P or Esc | Pause button |
+| Mute | M | Mute button |
+| Difficulty (menu) | 1, 2, 3 | Tap a button |
 
 ## How to run
 
@@ -62,8 +67,7 @@ jungle-dash/
 ## Ideas for future improvements
 
 - Turning corners
-- Power-ups (magnet, shield, double coins)
-- Different themes and characters
+- More characters to unlock with the coin bank
 - Online leaderboard with Firebase
 
 ## License
