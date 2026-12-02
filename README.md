@@ -45,6 +45,8 @@ jungle-dash/
 ├── index.html   # page layout and HUD
 ├── style.css    # styles
 ├── game.js      # all game logic
+├── assets.js    # player sprite (embedded image data)
+├── assets/      # player.png (the sprite image)
 ├── README.md
 ├── LICENSE
 └── .gitignore

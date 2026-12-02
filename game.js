@@ -106,23 +106,16 @@
   };
   geo.coin.rotateX(Math.PI / 2);
 
-  // ---------- Player ----------
+  // ---------- Player (cartoon boy sprite) ----------
+  const PLAYER_VISUAL_HEIGHT = 2.1;
   const player = new THREE.Group();
-  const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.9, 0.5), mats.body);
-  bodyMesh.position.y = 1.15;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 16), mats.skin);
-  head.position.y = 1.85;
-  const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.12, 16), mats.hat);
-  hat.position.y = 2.05;
-  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.7, 0.3), mats.pants);
-  const legR = legL.clone();
-  legL.position.set(-0.2, 0.35, 0);
-  legR.position.set(0.2, 0.35, 0);
-  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), mats.skin);
-  const armR = armL.clone();
-  armL.position.set(-0.52, 1.2, 0);
-  armR.position.set(0.52, 1.2, 0);
-  player.add(bodyMesh, head, hat, legL, legR, armL, armR);
+  const spriteTexture = new THREE.TextureLoader().load(window.PLAYER_SPRITE);
+  const sprite = new THREE.Mesh(
+    new THREE.PlaneGeometry(PLAYER_VISUAL_HEIGHT * (window.PLAYER_ASPECT || 0.7), PLAYER_VISUAL_HEIGHT),
+    new THREE.MeshBasicMaterial({ map: spriteTexture, transparent: true, alphaTest: 0.1, fog: false })
+  );
+  sprite.position.y = PLAYER_VISUAL_HEIGHT / 2;
+  player.add(sprite);
   scene.add(player);
 
   // ---------- Ground tiles ----------
@@ -459,13 +452,15 @@
       }
       player.scale.y += ((sliding ? 0.5 : 1) - player.scale.y) * Math.min(1, dt * 20);
 
-      // running animation
+      // running animation (bounce and sway)
       runClock += dt * speed * 0.5;
-      const swing = onGround && !sliding ? Math.sin(runClock) * 0.7 : 0.2;
-      legL.rotation.x = swing;
-      legR.rotation.x = -swing;
-      armL.rotation.x = -swing;
-      armR.rotation.x = swing;
+      if (onGround && !sliding) {
+        sprite.position.y = PLAYER_VISUAL_HEIGHT / 2 + Math.abs(Math.sin(runClock)) * 0.12;
+        sprite.rotation.z = Math.sin(runClock) * 0.08;
+      } else {
+        sprite.position.y = PLAYER_VISUAL_HEIGHT / 2;
+        sprite.rotation.z = 0;
+      }
 
       // move tiles
       tiles.forEach((t) => {
