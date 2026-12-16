@@ -81,6 +81,7 @@
   const playBtn = $("playBtn");
   const pauseBtn = $("pauseBtn");
   const muteBtn = $("muteBtn");
+  const touchControls = $("touchControls");
   const toastEl = $("toast");
   const scoreEl = $("score");
   const coinsEl = $("coins");
@@ -626,6 +627,21 @@
     if (e.key === " ") e.preventDefault();
   });
 
+  const touchControlActions = {
+    left: () => moveLane(-1),
+    right: () => moveLane(1),
+    jump: jump,
+    slide: slide,
+  };
+  touchControls.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (state !== "playing") return;
+      const action = touchControlActions[button.dataset.control];
+      if (action) action();
+    });
+  });
+
   let touchStart = null;
   function isButtonTarget(e) {
     return e.target && e.target.closest && e.target.closest("button");
@@ -731,11 +747,13 @@
     overlay.classList.add("hidden");
     hud.classList.remove("hidden");
     pauseBtn.classList.remove("hidden");
+    touchControls.classList.remove("hidden");
   }
 
   function pauseGame() {
     if (state !== "playing") return;
     state = "paused";
+    touchControls.classList.add("hidden");
     showOverlay("paused");
   }
 
@@ -744,10 +762,12 @@
     blurFocus();
     state = "playing";
     overlay.classList.add("hidden");
+    touchControls.classList.remove("hidden");
   }
 
   function gameOver() {
     state = "over";
+    touchControls.classList.add("hidden");
     shake = 1.2;
     sprite.visible = true;
     burst(player.position.x, 1, 0, 0xff5252, 24, 6);

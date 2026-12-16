@@ -119,6 +119,38 @@ body {
   background: rgba(0, 0, 0, 0.7);
 }
 
+/* ---------- On-screen game controls ---------- */
+#touchControls {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+  width: min(94vw, 440px);
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+#touchControls button {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  padding: 8px 4px;
+  border: 2px solid rgba(255, 213, 74, 0.8);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  font-size: clamp(11px, 3vw, 14px);
+  font-weight: 800;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#touchControls button:active {
+  background: rgba(255, 213, 74, 0.85);
+  color: #1b1b1b;
+}
+
 /* ---------- Overlay ---------- */
 #overlay {
   position: fixed;

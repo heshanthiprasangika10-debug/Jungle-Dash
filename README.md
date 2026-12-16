@@ -22,9 +22,9 @@ Run through ancient jungle ruins, collect coins, jump over barriers, slide under
 
 | Action | Keyboard | Mobile |
 | ------ | -------- | ------ |
-| Move left / right | Left / Right arrow, A / D | Swipe left / right |
-| Jump | Up arrow, W, Space | Swipe up or tap |
-| Slide | Down arrow, S | Swipe down |
+| Move left / right | Left / Right arrow, A / D | On-screen buttons or swipe left / right |
+| Jump | Up arrow, W, Space | On-screen button, swipe up or tap |
+| Slide | Down arrow, S | On-screen button or swipe down |
 | Start / restart | Enter or Space | Tap the button |
 | Pause / resume | P or Esc | Pause button |
 | Mute | M | Mute button |
